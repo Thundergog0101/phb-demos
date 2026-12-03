@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7eee2">
+<title>Cafeteria Gamela em Itu · Demonstração PHB</title>
+<style>
+:root { color-scheme:light; --paper:#f7eee2; --ink:#36251c; --berry:#823a48; --line:#cdbca9; }
+* { box-sizing:border-box; }
+body { margin:0; font:1rem/1.6 "DM Sans",Arial,sans-serif; background:var(--paper); color:var(--ink); }
+.wrap { max-width:1120px; width:89%; margin:auto; }
+.notice { padding:9px 5%; background:#38291f; color:#fff5e9; text-align:center; font-size:.83rem; }
+header,footer,.row { display:flex; justify-content:space-between; align-items:center; gap:18px; }
+header { padding:20px 0; border-bottom:1px solid var(--line); }
+.brand { color:var(--berry); font:italic bold 32px Georgia,serif; text-decoration:none; }
+nav { display:flex; flex-wrap:wrap; gap:20px; }
+a { color:inherit; text-underline-offset:4px; }
+a:focus-visible { outline:3px solid #ad501d; outline-offset:4px; }
+.hero { padding:clamp(34px,7vw,88px) 0; display:grid; grid-template-columns:1.05fr 1fr; gap:6%; align-items:center; }
+.place { font-size:.77rem; letter-spacing:.16em; text-transform:uppercase; font-weight:bold; }
+h1,h2,h3 { font-family:"DM Serif Text",Georgia,serif; font-weight:400; line-height:1.04; margin:0; }
+h1 { font-size:clamp(3.6rem,7.8vw,6.9rem); letter-spacing:-.065em; }
+h1 i { color:var(--berry); }
+p { max-width:48ch; }
+.button { display:inline-block; margin-top:10px; padding:13px 22px; background:var(--berry); color:white; border-radius:3px; text-decoration:none; font-weight:bold; }
+.button:hover { background:#622b36; }
+.art { aspect-ratio:1; width:100%; background:repeating-linear-gradient(90deg,#e5abaa 0 9%,#eebeba 9% 18%); display:grid; place-items:center; overflow:hidden; border-radius:48% 48% 2px 2px; }
+.saucer { width:77%; aspect-ratio:1; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle,#d5a995 46%,#f7ead9 52%,#ddc2ad 65%,#fbf2e2 68%,#c8aa98 71%); box-shadow:10px 19px 25px #68333147; }
+.cup { position:relative; width:65%; aspect-ratio:1; border:8px solid #fff4dc; border-radius:50%; background:radial-gradient(ellipse at 36% 28%,#56301c 16%,#382217 48%,#884826 79%,#e0a467 94%); box-shadow:5px 7px 9px #68333160; transform:rotate(-28deg); }
+.cup:after { content:""; position:absolute; left:100%; top:42%; width:23%; height:15%; border:6px solid #fff4dc; border-left:0; border-radius:0 60% 60% 0; }
+.story { border-block:1px solid var(--line); padding:50px 0; display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center; }
+h2 { font-size:clamp(2.3rem,4.3vw,4rem); letter-spacing:-.045em; }
+.visit { padding:50px 0; }
+address { font-style:normal; margin-top:1rem; }
+footer { border-top:1px solid var(--line); padding:18px 0; font-size:.8rem; flex-wrap:wrap; }
+@media(max-width:680px) {
+.hero,.story { grid-template-columns:1fr; gap:26px; }
+.art { width:min(100%,390px); margin:auto; }
+header { align-items:baseline; } nav { gap:12px; font-size:.87rem; }
+.row { align-items:flex-start; flex-direction:column; }
+}
+</style>
+</head>
+<body>
+<div class="notice">Demonstração não oficial criada pela PHB Digital Partners</div>
+<header class="wrap"><a class="brand" href="#inicio">Gamela</a><nav aria-label="Principal"><a href="#historia">A cafeteria</a><a href="#visita">Como chegar</a></nav></header>
+<main class="wrap" id="inicio">
+<section class="hero" aria-labelledby="titulo"><div><p class="place">Cafeteria Gamela · Itu, SP</p><h1 id="titulo">Café da fazenda.<br><i>Doce de casa.</i></h1><p>No Centro de Itu, a Gamela reúne o café da Fazenda Santo Antônio da Bela Vista e os doces que fazem parte da história da família.</p><a class="button" href="#visita">Planejar minha visita</a></div><div class="art" role="img" aria-label="Ilustração de uma xícara de café sobre listras cor-de-rosa"><div class="saucer"><div class="cup"></div></div></div></section>
+<section id="historia" class="story"><div><p class="place">Desde 2001</p><h2>Da lavoura à rua Paula Souza</h2></div><p>A cafeteria nasceu para apresentar o café cultivado pela família. Na Gamela, essa história ganhou a companhia de biscoitos, compotas e doces caseiros. Consulte os sabores do dia durante a visita.</p></section>
+<section id="visita" class="visit"><div class="row"><div><h2>Visite a Gamela</h2><address>Rua Paula Souza, 547B · Centro<br>Itu, São Paulo</address></div><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Cafeteria+Gamela+Rua+Paula+Souza+547B+Itu+SP">Abrir rota no mapa ↗</a></div></section>
+</main>
+<footer class="wrap"><span>PHB Digital Partners · Prévia comercial independente</span><a href="https://turismo.itu.sp.gov.br/gastronomia/">Consultar o guia de Itu ↗</a></footer>
+</body></html>
