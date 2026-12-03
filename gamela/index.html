@@ -1,55 +1,130 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#f7eee2">
-<title>Cafeteria Gamela em Itu · Demonstração PHB</title>
-<style>
-:root { color-scheme:light; --paper:#f7eee2; --ink:#36251c; --berry:#823a48; --line:#cdbca9; }
-* { box-sizing:border-box; }
-body { margin:0; font:1rem/1.6 "DM Sans",Arial,sans-serif; background:var(--paper); color:var(--ink); }
-.wrap { max-width:1120px; width:89%; margin:auto; }
-.notice { padding:9px 5%; background:#38291f; color:#fff5e9; text-align:center; font-size:.83rem; }
-header,footer,.row { display:flex; justify-content:space-between; align-items:center; gap:18px; }
-header { padding:20px 0; border-bottom:1px solid var(--line); }
-.brand { color:var(--berry); font:italic bold 32px Georgia,serif; text-decoration:none; }
-nav { display:flex; flex-wrap:wrap; gap:20px; }
-a { color:inherit; text-underline-offset:4px; }
-a:focus-visible { outline:3px solid #ad501d; outline-offset:4px; }
-.hero { padding:clamp(34px,7vw,88px) 0; display:grid; grid-template-columns:1.05fr 1fr; gap:6%; align-items:center; }
-.place { font-size:.77rem; letter-spacing:.16em; text-transform:uppercase; font-weight:bold; }
-h1,h2,h3 { font-family:"DM Serif Text",Georgia,serif; font-weight:400; line-height:1.04; margin:0; }
-h1 { font-size:clamp(3.6rem,7.8vw,6.9rem); letter-spacing:-.065em; }
-h1 i { color:var(--berry); }
-p { max-width:48ch; }
-.button { display:inline-block; margin-top:10px; padding:13px 22px; background:var(--berry); color:white; border-radius:3px; text-decoration:none; font-weight:bold; }
-.button:hover { background:#622b36; }
-.art { aspect-ratio:1; width:100%; background:repeating-linear-gradient(90deg,#e5abaa 0 9%,#eebeba 9% 18%); display:grid; place-items:center; overflow:hidden; border-radius:48% 48% 2px 2px; }
-.saucer { width:77%; aspect-ratio:1; display:grid; place-items:center; border-radius:50%; background:radial-gradient(circle,#d5a995 46%,#f7ead9 52%,#ddc2ad 65%,#fbf2e2 68%,#c8aa98 71%); box-shadow:10px 19px 25px #68333147; }
-.cup { position:relative; width:65%; aspect-ratio:1; border:8px solid #fff4dc; border-radius:50%; background:radial-gradient(ellipse at 36% 28%,#56301c 16%,#382217 48%,#884826 79%,#e0a467 94%); box-shadow:5px 7px 9px #68333160; transform:rotate(-28deg); }
-.cup:after { content:""; position:absolute; left:100%; top:42%; width:23%; height:15%; border:6px solid #fff4dc; border-left:0; border-radius:0 60% 60% 0; }
-.story { border-block:1px solid var(--line); padding:50px 0; display:grid; grid-template-columns:1fr 1fr; gap:6%; align-items:center; }
-h2 { font-size:clamp(2.3rem,4.3vw,4rem); letter-spacing:-.045em; }
-.visit { padding:50px 0; }
-address { font-style:normal; margin-top:1rem; }
-footer { border-top:1px solid var(--line); padding:18px 0; font-size:.8rem; flex-wrap:wrap; }
-@media(max-width:680px) {
-.hero,.story { grid-template-columns:1fr; gap:26px; }
-.art { width:min(100%,390px); margin:auto; }
-header { align-items:baseline; } nav { gap:12px; font-size:.87rem; }
-.row { align-items:flex-start; flex-direction:column; }
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#efe0d9">
+  <meta name="description" content="Conheça a história da Cafeteria Gamela, de Bebel Arruda e do café arábica da Fazenda Santo Antônio da Bela Vista, em Itu. Demonstração independente da PHB.">
+  <title>Gamela · Café da fazenda e doces caseiros em Itu</title>
+  <style>
+    :root {
+      --paper:#faf5e9; --ink:#36291f; --wine:#722f3c; --rose:#ebc7be;
+      --green:#213d32; --line:#ccbaab; --serif:"Baskervville","Palatino Linotype",Georgia,serif;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.65 "DM Sans",Arial,sans-serif; }
+    a { color:inherit; text-underline-offset:.24em; }
+    a:focus-visible, summary:focus-visible { outline:3px solid #c77812; outline-offset:4px; }
+    .wrap { width:min(90%,1176px); margin-inline:auto; }
+    .notice { padding:7px 14px; text-align:center; background:#35271f; color:#fff7ea; font-size:.78rem; }
+    .awning { height:8px; background:repeating-linear-gradient(90deg,var(--rose) 0 20px,#fcf1df 20px 40px); }
+    header, nav, .actions, .foot { display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; }
+    header,.foot { justify-content:space-between; padding-block:1rem; }
+    nav a { text-decoration:none; font-size:.94rem; padding-block:.35rem; }
+    nav a:hover, .textlink:hover { text-decoration:underline; }
+    .signature { display:inline-flex; flex-direction:column; align-items:center; text-decoration:none; line-height:.98; color:var(--wine); }
+    .signature strong { font:italic bold 2.5rem/.94 var(--serif); letter-spacing:-.075em; }
+    .signature small,.kicker { font:700 .69rem/1.45 Arial,sans-serif; text-transform:uppercase; letter-spacing:.16em; }
+    .signature small { font-size:.55rem; margin-top:.4rem; }
+    .hero { background:#efdbd1; border-block:1px solid var(--line); }
+    .opening { display:grid; grid-template-columns:.95fr 1.05fr; gap:5%; align-items:center; padding-block:clamp(30px,5vw,72px); }
+    h1,h2,h3 { font-family:var(--serif); font-weight:400; line-height:1.04; text-wrap:balance; margin:0; }
+    h1 { font-size:clamp(3.3rem,6.4vw,6.6rem); letter-spacing:-.065em; }
+    h1 em { color:var(--wine); }
+    .kicker { margin:0 0 1.15rem; }
+    .intro { font:1.18rem/1.55 var(--serif); max-width:37ch; }
+    .actions { gap:1.1rem; }
+    .button { display:inline-flex; align-items:center; gap:.75rem; background:var(--wine); color:white; padding:.72rem 1.2rem; text-decoration:none; border-radius:3px; font-weight:700; }
+    .button:hover { background:#54212c; }
+    .textlink { font-size:.92rem; font-weight:700; }
+    figure { margin:0; min-width:0; }
+    img { display:block; width:100%; height:100%; object-fit:cover; }
+    .cover { aspect-ratio:1.22; overflow:hidden; border-radius:48% 48% 2px 2px; background:#b28264; }
+    figcaption { font-size:.74rem; line-height:1.45; margin-top:.5rem; }
+    .cover-note { text-align:right; color:#645044; }
+    .facts { display:grid; grid-template-columns:1.5fr 1fr 1fr; margin-block:0; padding-block:22px; gap:18px; border-bottom:1px solid var(--line); }
+    .facts dt { font-size:.73rem; color:#695547; } .facts dd { margin:0; font:1.28rem/1.3 var(--serif); }
+    section { scroll-margin-top:1rem; }
+    h2 { font-size:clamp(2.65rem,5vw,4.8rem); letter-spacing:-.05em; }
+    .history,.origin-inner,.visit-inner { display:grid; align-items:center; gap:clamp(24px,6vw,86px); padding-block:clamp(46px,7vw,95px); }
+    .history { grid-template-columns:.95fr 1.05fr; }
+    .prose { max-width:58ch; } .prose p:first-child { margin-top:0; } .prose p:last-child { margin-bottom:0; }
+    .origin { background:var(--green); color:#fff5db; }
+    .origin-inner { grid-template-columns:.82fr 1.18fr; }
+    .harvest { aspect-ratio:4/4.8; overflow:hidden; border-radius:3px 3px 40% 3px; background:#485344; }
+    .origin figcaption { color:#e0d9bd; }
+    .steps { padding:0; margin:1rem 0; list-style:none; }
+    .steps li { padding:.65rem 0; border-top:1px solid #738277; }
+    .steps b { color:#f3d6a6; }
+    .visit-inner { grid-template-columns:1.1fr .9fr; align-items:stretch; }
+    .visit-inner article { align-self:center; }
+    .visit-inner p { max-width:46ch; }
+    .address-card { background:#efdad1; border:1px solid #d2b4a7; padding:clamp(24px,4vw,48px); }
+    address { font:1.55rem/1.35 var(--serif); margin:.6rem 0 1.5rem; }
+    footer { border-top:1px solid var(--line); padding-block:.45rem 1.2rem; font-size:.81rem; }
+    details { border-top:1px solid var(--line); padding:.8rem 0; }
+    summary { cursor:pointer; width:fit-content; }
+    details ul { padding-left:1.3rem; line-height:1.85; }
+    @media(max-width:760px) {
+      header { gap:.8rem; } nav { gap:1rem; }
+      .opening,.history,.origin-inner,.visit-inner { grid-template-columns:1fr; }
+      .opening { gap:24px; } .cover { aspect-ratio:1.6; border-radius:40% 40% 2px 2px; }
+      .facts { grid-template-columns:1fr 1fr; } .facts div:first-child { grid-column:1/-1; }
+      .origin figure { order:2; } .harvest { aspect-ratio:1.5; border-radius:2px; }
+      .signature strong { font-size:2rem; } nav a { font-size:.86rem; }
+    }
+  </style>
 </head>
 <body>
-<div class="notice">Demonstração não oficial criada pela PHB Digital Partners</div>
-<header class="wrap"><a class="brand" href="#inicio">Gamela</a><nav aria-label="Principal"><a href="#historia">A cafeteria</a><a href="#visita">Como chegar</a></nav></header>
-<main class="wrap" id="inicio">
-<section class="hero" aria-labelledby="titulo"><div><p class="place">Cafeteria Gamela · Itu, SP</p><h1 id="titulo">Café da fazenda.<br><i>Doce de casa.</i></h1><p>No Centro de Itu, a Gamela reúne o café da Fazenda Santo Antônio da Bela Vista e os doces que fazem parte da história da família.</p><a class="button" href="#visita">Planejar minha visita</a></div><div class="art" role="img" aria-label="Ilustração de uma xícara de café sobre listras cor-de-rosa"><div class="saucer"><div class="cup"></div></div></div></section>
-<section id="historia" class="story"><div><p class="place">Desde 2001</p><h2>Da lavoura à rua Paula Souza</h2></div><p>A cafeteria nasceu para apresentar o café cultivado pela família. Na Gamela, essa história ganhou a companhia de biscoitos, compotas e doces caseiros. Consulte os sabores do dia durante a visita.</p></section>
-<section id="visita" class="visit"><div class="row"><div><h2>Visite a Gamela</h2><address>Rua Paula Souza, 547B · Centro<br>Itu, São Paulo</address></div><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Cafeteria+Gamela+Rua+Paula+Souza+547B+Itu+SP">Abrir rota no mapa ↗</a></div></section>
-</main>
-<footer class="wrap"><span>PHB Digital Partners · Prévia comercial independente</span><a href="https://turismo.itu.sp.gov.br/gastronomia/">Consultar o guia de Itu ↗</a></footer>
-</body></html>
+  <div class="notice">Demonstração não oficial · PHB Digital Partners</div>
+  <div class="awning" aria-hidden="true"></div>
+  <header class="wrap">
+    <a class="signature" href="#inicio" aria-label="Cafeteria Gamela, início"><strong>Gamela</strong><small>Doces caseiros &amp; café</small></a>
+    <nav aria-label="Principal"><a href="#historia">História</a><a href="#fazenda">A fazenda</a><a href="#visita">Visite</a></nav>
+  </header>
+  <main id="inicio">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="wrap opening">
+        <div>
+          <p class="kicker">Cafeteria Gamela · Itu, São Paulo</p>
+          <h1>O café da fazenda,<br><em>no centro de Itu.</em></h1>
+          <p class="intro">Na rua Paula Souza, o arábica da família de Bebel Arruda encontra as compotas, os biscoitos e as balas de coco da casa.</p>
+          <div class="actions"><a class="button" href="#visita">Visite a Gamela <span aria-hidden="true">↗</span></a><a class="textlink" href="#fazenda">De onde vem o café</a></div>
+        </div>
+        <figure><div class="cover"><img src="https://images.pexels.com/photos/32728020/pexels-photo-32728020/free-photo-of-espresso-with-coffee-beans-on-wooden-table.jpeg?auto=compress&amp;w=1100" srcset="https://images.pexels.com/photos/32728020/pexels-photo-32728020/free-photo-of-espresso-with-coffee-beans-on-wooden-table.jpeg?auto=compress&amp;w=620 620w, https://images.pexels.com/photos/32728020/pexels-photo-32728020/free-photo-of-espresso-with-coffee-beans-on-wooden-table.jpeg?auto=compress&amp;w=1100 1100w" sizes="(max-width:760px) 90vw, 48vw" width="1100" height="733" fetchpriority="high" alt="Luz da janela sobre um espresso em xícara de vidro e uma tigela de grãos torrados"></div><figcaption class="cover-note">Espresso e grãos torrados · fotografia ilustrativa</figcaption></figure>
+      </div>
+    </section>
+    <dl class="facts wrap"><div><dt>Origem do café</dt><dd>Fazenda Santo Antônio da Bela Vista</dd></div><div><dt>Espécie cultivada</dt><dd>Arábica</dd></div><div><dt>Abertura da cafeteria</dt><dd>Junho de 2001</dd></div></dl>
+    <section class="history wrap" id="historia">
+      <div><p class="kicker">A família por trás da Gamela</p><h2>A ideia do pai.<br>O café da filha.</h2></div>
+      <div class="prose"><p>Bebel Arruda, engenheira agrônoma e produtora de café, mostrava aos visitantes de sua fazenda como um fruto do cafeeiro acabava na xícara. Seu pai, Célio Cano de Arruda, trabalhava classificando e degustando café. Foi dele a ideia de trazer um pouco daquele passeio para a cidade.</p><p>Em junho de 2001, pai e filha abriram a Gamela no centro histórico de Itu. Fotografias antigas da família foram para as paredes. Biscoitos e doces feitos pela mãe de Bebel foram para o balcão.</p></div>
+    </section>
+    <section class="origin" id="fazenda"><div class="wrap origin-inner">
+      <figure><div class="harvest"><img src="https://images.pexels.com/photos/14776855/pexels-photo-14776855.jpeg?auto=compress&amp;w=840" srcset="https://images.pexels.com/photos/14776855/pexels-photo-14776855.jpeg?auto=compress&amp;w=480 480w, https://images.pexels.com/photos/14776855/pexels-photo-14776855.jpeg?auto=compress&amp;w=840 840w" sizes="(max-width:760px) 90vw, 38vw" loading="lazy" width="840" height="1260" alt="Frutos vermelhos de café arábica ainda no ramo, entre as folhas verdes"></div><figcaption>Frutos do arábica no pé · fotografia ilustrativa</figcaption></figure>
+      <div><p class="kicker">Fazenda Santo Antônio da Bela Vista · Itu</p><h2>Do cafezal ao cafezinho</h2>
+        <p>Esse é o nome do roteiro que Bebel criou na fazenda da família. Ali, ela ensinava a reconhecer o fruto maduro e a acompanhar o que acontecia com o arábica até a moagem.</p>
+        <ul class="steps"><li><b>A peneira.</b> Na colheita, a abanação ajuda a separar as folhas dos frutos.</li><li><b>O terreiro.</b> O café é espalhado e revolvido para secar por igual antes do beneficiamento.</li><li><b>A xícara.</b> A torra e a moagem encerram o percurso. Na Gamela, o café da fazenda ficou conhecido pelo espresso e pela venda em grão ou moído na hora.</li></ul>
+        <a class="textlink" href="https://www.youtube.com/watch?v=oiBv_Zgp4Ro">Ver a fazenda na reportagem da TV CRECI ↗</a>
+      </div>
+    </div></section>
+    <section class="wrap visit-inner" id="visita">
+      <article><p class="kicker">À mesa na Gamela</p><h2>Um doce para acompanhar?</h2><p>A bala de coco recheada, o camafeu e o bolo gelado são alguns dos doces que a cafeteria já apresentou no balcão. Vale perguntar o que saiu no dia.</p><a class="textlink" href="https://www.instagram.com/cafeteriagamela/">Ver o Instagram da Gamela ↗</a></article>
+      <div class="address-card"><p class="kicker">Como chegar</p><address>Rua Paula Souza, 547B<br>Centro histórico de Itu, SP</address><a class="button" href="https://www.google.com/maps/search/?api=1&amp;query=Cafeteria+Gamela+Rua+Paula+Souza+547B+Itu+SP">Abrir no mapa ↗</a></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="foot"><strong>Cafeteria Gamela · Itu</strong><span>Conceito visual independente da PHB Digital Partners</span></div>
+    <details><summary>Fotografias e fontes da história</summary>
+      <p>As fotografias de referência ilustram o espresso e o cafeeiro. A reportagem da TV CRECI mostra a Fazenda Santo Antônio da Bela Vista.</p>
+      <ul>
+        <li><a href="https://www.pexels.com/photo/espresso-with-coffee-beans-on-wooden-table-32728020/">Espresso e grãos · Pascal, Pexels</a></li>
+        <li><a href="https://www.pexels.com/photo/close-up-of-coffee-growing-on-a-tree-14776855/">Frutos de arábica · Quang Nguyen Vinh, Pexels</a></li>
+        <li><a href="https://revistaregional.com.br/site/2020/07/16/bebel-arruda-e-a-historia-do-cafezal-ao-cafezinho/">Bebel Arruda e a história do cafezal ao cafezinho · Revista Regional</a></li>
+        <li><a href="https://www.saboravida.com.br/gastronomia/2019/06/07/cafeteria-gamela-em-itu-completa-18-anos-com-muita-historia-para-contar/">Os primeiros 18 anos da Gamela · Sabor à Vida</a></li>
+        <li><a href="https://turismo.itu.sp.gov.br/gastronomia/">Guia de gastronomia · Turismo de Itu</a></li>
+      </ul>
+    </details>
+  </footer>
+</body>
+</html>
